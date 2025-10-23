@@ -128,41 +128,6 @@ class PaddedSpectrumWCS(BaseWCSWrapper, HighLevelWCSMixin):
 @data_translator(Spectrum1D)
 class Specutils1DHandler:
 
-    def to_data(self, obj):
-
-        # Glue expects spectral axis first for cubes (opposite of specutils).
-        # Swap the spectral axis to first here. to_object doesn't need this because
-        # Spectrum1D does it automatically on initialization.
-        if obj.flux.ndim > 1:
-            if obj.wcs.world_n_dim == 1:
-                data = Data(coords=PaddedSpectrumWCS(obj.wcs, obj.flux.ndim))
-                data['flux'] = obj.flux
-            else:
-                data = Data(coords=obj.wcs)
-                data['flux'] = obj.flux
-                data.get_component('flux').units = str(obj.unit)
-        else:
-            if obj.wcs.world_n_dim == 1 and isinstance(obj.wcs, GWCS):
-                data = Data(coords=SpectralCoordinates(obj.spectral_axis))
-            else:
-                data = Data(coords=obj.wcs)
-            data['flux'] = obj.flux
-            data.get_component('flux').units = str(obj.unit)
-
-        # Include uncertainties if they exist
-        if obj.uncertainty is not None:
-            data['uncertainty'] = obj.uncertainty.quantity
-            data.get_component('uncertainty').units = str(obj.uncertainty.unit)
-            data.meta.update({'uncertainty_type': obj.uncertainty.uncertainty_type})
-
-        # Include mask if it exists
-        if obj.mask is not None:
-            data['mask'] = obj.mask
-
-        data.meta.update(obj.meta)
-
-        return data
-
     def to_object(self, data_or_subset, attribute=None, statistic='mean'):
         """
         Convert a glue Data object to a Spectrum1D object.
