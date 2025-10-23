@@ -12,9 +12,9 @@ class SpectralCoordinates(Coordinates):
     """
 
     def __init__(self, values):
-        self._index = np.arange(len(values))
+        """TODO: Implement this function"""
         self._values = values
-        super().__init__(n_dim=1)
+        self._index = np.arange(len(values))
 
     @property
     def spectral_axis(self):
