@@ -251,10 +251,10 @@ class Specutils1DHandler:
 
                 # Get mask if there is one defined, or if this is a subset
                 if subset_state is None:
-                    mask = None
-                else:
                     mask = data.get_mask(subset_state=subset_state)
                     mask = ~mask
+                else:
+                    mask = None
 
                 # Collapse values and mask to profile
                 if data.ndim > 1 and statistic is not None:
